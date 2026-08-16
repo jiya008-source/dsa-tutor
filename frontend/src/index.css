@@ -1,0 +1,361 @@
+/* ============================================================
+   Design tokens — "the judge" identity: verdicts, stamps, a
+   case-file reading room, not generic AI dark-mode.
+   ============================================================ */
+:root {
+  --bg: #1c1b1f;              /* warm graphite, not slate-navy */
+  --surface: #26252b;
+  --surface-raised: #2f2d34;
+  --border: #3d3b43;
+  --text: #ede9e3;            /* warm off-white */
+  --text-dim: #a7a29b;
+
+  --accent: #c9a44c;          /* brass / stamp ink */
+  --accent-dim: #8c7237;
+
+  --success: #4caf6d;
+  --success-bg: rgba(76, 175, 109, 0.12);
+  --danger: #c1442e;
+  --danger-bg: rgba(193, 68, 46, 0.12);
+
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-body: 'IBM Plex Sans', -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------------- Navbar ---------------- */
+.navbar {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 22px 36px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-mark {
+  color: var(--accent);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.logo-text {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.logo-accent {
+  color: var(--accent);
+}
+
+.logo-divider {
+  color: var(--text-dim);
+  margin: 0 3px;
+  font-weight: 400;
+}
+
+.logo-rest {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.nav-links a, .nav-links button {
+  color: var(--text-dim);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover, .nav-links button:hover {
+  color: var(--text);
+}
+
+/* ---------------- Page containers ---------------- */
+.problems-page, .problem-detail, .submissions-page, .auth-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 32px;
+}
+
+.problems-page h2, .submissions-page h2 {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 4px;
+}
+
+.problems-page h2::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--accent);
+  margin-top: 10px;
+}
+
+/* ---------------- Ledger table (problems / submissions) ---------------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+}
+
+th {
+  text-align: left;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  text-align: left;
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+tbody tr {
+  transition: background 0.12s ease;
+  border-left: 3px solid transparent;
+}
+
+tbody tr:hover {
+  background: var(--surface);
+}
+
+/* Difficulty encodes severity through color — same palette used
+   for verdicts, so "how worried should I be" reads consistently
+   across the whole app. */
+tr.row-easy { border-left-color: var(--success); }
+tr.row-medium { border-left-color: var(--accent); }
+tr.row-hard { border-left-color: var(--danger); }
+
+td a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+td a:hover {
+  color: var(--accent);
+}
+
+.difficulty {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.difficulty.easy { color: var(--success); }
+.difficulty.medium { color: var(--accent); }
+.difficulty.hard { color: var(--danger); }
+
+/* ---------------- Problem detail ---------------- */
+.problem-detail h2 {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.problem-detail .statement {
+  margin-top: 16px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.problem-detail .constraints {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  border-left: 2px solid var(--border);
+  padding-left: 12px;
+}
+
+.editor-section {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.monaco-wrapper {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+select, input, textarea {
+  padding: 9px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+button {
+  cursor: pointer;
+  background: var(--accent);
+  color: #1c1b1f;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  width: fit-content;
+  transition: background 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #ddb968;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------------- Verdict stamp (signature element) ---------------- */
+.result {
+  margin-top: 28px;
+  padding: 20px 4px;
+}
+
+.verdict-stamp {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  border: 3px double currentColor;
+  border-radius: 4px;
+  transform: rotate(-2.5deg);
+}
+
+.result.accepted .verdict-stamp { color: var(--success); }
+.result.failed .verdict-stamp { color: var(--danger); }
+
+.ai-analysis {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+}
+
+.ai-analysis strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.ai-analysis p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* ---------------- Submissions history ---------------- */
+.accepted { color: var(--success); font-family: var(--font-mono); font-weight: 600; }
+.failed { color: var(--danger); font-family: var(--font-mono); font-weight: 600; }
+
+/* ---------------- Auth ---------------- */
+.auth-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 380px;
+  margin: 64px auto 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 40px 32px 32px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.auth-form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent), var(--accent-dim));
+}
+
+.auth-form h2 {
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.auth-subtitle {
+  color: var(--text-dim);
+  font-size: 0.88rem;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.toggle-mode {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+
+.toggle-mode:hover {
+  text-decoration: underline;
+}
